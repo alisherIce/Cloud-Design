@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfaf8"><meta name="description" content="TaskFlow — a calm home for the things you want to get done.">
+  <title>TaskFlow — your day, in flow</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main id="auth-view" class="auth-wrap" hidden>
+  <section class="auth-card"><a class="brand" href="#"><span class="brandmark">✓</span>TaskFlow</a><p class="kicker">A calmer way to get things done</p><h1>Make space for what matters.</h1>
+    <div id="auth-message" class="notice" role="alert" aria-live="polite"></div><form id="auth-form">
+      <label>Username<input id="username" autocomplete="username" minlength="3" required placeholder="Your username"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" minlength="4" required placeholder="Your password"></label>
+      <div class="auth-actions"><button class="button primary" type="submit">Log in</button><button class="button" type="button" id="register">Create account</button></div>
+    </form><p class="auth-foot">Your workspace runs on Docker, Kubernetes and PostgreSQL.</p>
+  </section>
+</main>
+<div class="app-shell" id="app-view" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="account-row"><button class="account" id="account"><span class="avatar" id="avatar">A</span><span id="username-label">Alisher</span><span class="chevron">⌄</span></button><button class="icon-button" id="logout" aria-label="Log out" title="Log out">↪</button></div>
+    <section class="setup-card" id="setup-card"><button class="close-setup" id="dismiss-setup" aria-label="Dismiss setup">×</button><strong>Set up TaskFlow</strong><span class="setup-count" id="setup-count">0/4 complete</span><div class="progress-segments" id="setup-segments"></div><small>Make this workspace yours</small></section>
+    <button class="nav-add" id="focus-add"><span class="plus">＋</span><span>Add task</span><span class="voice">⌁</span></button>
+    <label class="searchbox"><span>⌕</span><input id="search" placeholder="Search" aria-label="Search tasks"><kbd>⌘ K</kbd></label>
+    <nav class="primary-nav" aria-label="Main views">
+      <button class="nav-item active" data-view="inbox"><span class="nav-icon inbox-icon">▣</span>Inbox<span class="nav-count" id="inbox-count">0</span></button>
+      <button class="nav-item" data-view="today"><span class="nav-icon">▦</span>Today<span class="nav-count" id="today-count"></span></button>
+      <button class="nav-item" data-view="upcoming"><span class="nav-icon">▦</span>Upcoming</button>
+      <button class="nav-item" data-view="completed"><span class="nav-icon">✓</span>Completed</button>
+    </nav>
+    <section class="sidebar-group"><div class="group-heading">My projects<button class="tiny-plus" id="add-project" aria-label="Add project">＋</button></div><div id="project-nav"></div></section>
+    <section class="sidebar-group labels-group"><div class="group-heading">Labels<button class="tiny-plus" id="add-label" aria-label="Add label">＋</button></div><div id="label-nav"></div></section>
+    <section class="sidebar-bottom"><button class="nav-item" id="more-button"><span class="nav-icon">•••</span>More</button>
+      <div class="calendar-card"><div class="calendar-heading"><span class="gcal-mark">▦</span><strong>Google Calendar</strong><span class="connection-dot" id="calendar-dot"></span></div><p id="calendar-copy">See your schedule beside your tasks.</p><button class="calendar-button" id="calendar-action">Connect calendar</button><button class="calendar-link" id="calendar-sync" hidden>Sync now</button><label class="sync-toggle" id="sync-toggle-wrap" hidden><input id="sync-toggle" type="checkbox"> Sync scheduled tasks</label></div>
+      <div class="sidebar-footer"><span>TaskFlow · Cloud Design &amp; Implementation</span><span class="live-dot"></span></div>
+    </section>
+  </aside>
+  <section class="workspace">
+    <header class="workspace-bar"><button class="mobile-menu" id="mobile-menu">☰</button><div class="breadcrumbs"><span>TaskFlow</span><span>/</span><strong id="crumb">Inbox</strong></div><div class="bar-actions"><button class="icon-button" id="display-button" title="Display options">☷</button><button class="button small" id="today-jump">Today</button><button class="icon-button user-pill" id="user-pill" title="Account">A</button></div></header>
+    <div class="content-wrap">
+      <div class="view-heading"><div><div class="title-line"><span class="view-symbol" id="view-symbol">▣</span><h1 id="view-title">Inbox</h1></div><p class="view-subtitle" id="view-subtitle">Everything you need to remember, all in one place.</p></div><div class="heading-tools"><button class="icon-button" id="previous-window" hidden aria-label="Previous month">‹</button><span id="window-label"></span><button class="icon-button" id="next-window" hidden aria-label="Next month">›</button><button class="icon-button" title="More options">•••</button></div></div>
+      <div id="app-message" class="notice" role="status" aria-live="polite"></div>
+      <form id="task-form" class="quick-add"><div class="quick-plus">＋</div><div class="quick-main"><input id="new-task" maxlength="200" autocomplete="off" placeholder="Add a task — try “Call Maya tomorrow at 3pm p1”" aria-label="New task" required><div class="quick-chips" id="quick-chips"></div></div><button class="clear-input" type="button" id="clear-input" aria-label="Clear task">×</button><button class="submit-task" type="submit" aria-label="Add task">↑</button></form>
+      <div class="list-toolbar"><span id="list-summary"></span><div class="toolbar-actions"><select id="priority-filter" aria-label="Filter by priority"><option value="">All priorities</option><option value="1">Priority 1</option><option value="2">Priority 2</option><option value="3">Priority 3</option><option value="4">Priority 4</option></select><button id="sort-button" class="toolbar-button">Sort by date</button></div></div>
+      <div class="task-list" id="task-list"></div>
+      <div class="empty-state" id="empty-state" hidden><div class="empty-art">✳</div><h2 id="empty-title">A little breathing room.</h2><p id="empty-copy">Add a task above and give your day a clear next step.</p><button class="button" id="empty-add">＋ Add a task</button></div>
+      <div id="calendar-events"></div>
+      <footer class="workspace-footer"><span><strong>TaskFlow</strong> · thoughtful work, steady progress</span><span class="cluster-state"><i class="live-dot"></i> Cloud services online</span></footer>
+    </div>
+  </section>
+</div>
+<dialog id="task-dialog" class="editor-dialog"><form method="dialog" id="editor-form"><header><strong id="editor-heading">Edit task</strong><button class="icon-button" value="cancel" aria-label="Close">×</button></header><input type="hidden" id="edit-id"><label>Task name<input id="edit-title" maxlength="200" required></label><label>Notes<textarea id="edit-description" rows="3" placeholder="Add details"></textarea></label><div class="editor-grid"><label>Due date<input id="edit-date" type="date"></label><label>Time<input id="edit-time" type="time"></label><label>Priority<select id="edit-priority"><option value="1">P1 · Urgent</option><option value="2">P2 · High</option><option value="3">P3 · Medium</option><option value="4">P4 · Low</option></select></label><label>Project<select id="edit-project"><option value="">Inbox</option></select></label><label class="labels-field">Labels<select id="edit-labels" multiple size="3" aria-label="Labels; use Command or Control to select multiple"></select><small>Use Command or Control to choose multiple labels.</small></label></div><div class="editor-actions"><button class="button danger" type="button" id="delete-task">Delete task</button><button class="button primary" value="save" id="save-task">Save changes</button></div></form></dialog>
+<script src="/app.js" defer></script>
+</body></html>

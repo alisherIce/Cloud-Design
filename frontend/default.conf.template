@@ -1,0 +1,21 @@
+resolver ${DNS_RESOLVER} valid=5s;
+
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location /api/users/ {
+        set $up http://users:8000;
+        rewrite ^/api/users/(.*)$ /$1 break;
+        proxy_pass $up;
+    }
+
+    location /api/tasks/ {
+        set $up http://tasks:8000;
+        rewrite ^/api/tasks/(.*)$ /$1 break;
+        proxy_pass $up;
+    }
+
+    location /healthz { return 200 "ok"; }
+}

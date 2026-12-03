@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: taskflow
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: taskflow-secret
+  namespace: taskflow
+type: Opaque
+stringData:
+  POSTGRES_USER: taskflow
+  POSTGRES_PASSWORD: taskflow
+  POSTGRES_DB: taskflow
+  DATABASE_URL: postgresql+psycopg2://taskflow:taskflow@db:5432/taskflow
+  SECRET_KEY: change-me-in-real-life
