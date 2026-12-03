@@ -14,6 +14,12 @@ flowchart LR
   P --- V[(Persistent volume)]
 ```
 
+## Project presentation
+
+[Download the 11-slide TaskFlow presentation (PPTX)](presentation/TaskFlow-Presentation-Final.pptx). It includes speaker notes and a stage demo outline. The slide deck and this repository show the project as it currently stands, including unfinished setup for Google OAuth credentials, HPA metrics, and registry publishing.
+
+See [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md) for the speaking script, demo commands, and likely questions.
+
 ## What the project demonstrates
 
 - **Microservices:** a static NGINX frontend, a users/authentication API, and a task-management API.
