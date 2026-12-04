@@ -6,13 +6,13 @@ server {
     index index.html;
 
     location /api/users/ {
-        set $up http://users:8000;
+        set $up http://${USERS_UPSTREAM};
         rewrite ^/api/users/(.*)$ /$1 break;
         proxy_pass $up;
     }
 
     location /api/tasks/ {
-        set $up http://tasks:8000;
+        set $up http://${TASKS_UPSTREAM};
         rewrite ^/api/tasks/(.*)$ /$1 break;
         proxy_pass $up;
     }
