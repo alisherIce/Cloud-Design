@@ -79,7 +79,7 @@ From the TaskFlow project folder, run:
 ```bash
 docker build -t taskflow-users:1.0 ./users
 docker build -t taskflow-tasks:2.4 ./tasks
-docker build -t taskflow-frontend:2.1 ./frontend
+docker build -t taskflow-frontend:2.2 ./frontend
 ```
 
 Docker Desktop Kubernetes uses these local images directly.
@@ -125,6 +125,10 @@ kubectl rollout restart deployment/tasks -n taskflow
 Keep the same encryption key across restarts so saved refresh tokens remain readable. TaskFlow requests read access to calendar events and write access only to events it owns. Other events are displayed read-only.
 
 The UI has Connect calendar, Sync now, and Sync scheduled tasks controls. Syncing is opt-in.
+
+## Troubleshooting: login returns 502
+
+The Kubernetes frontend uses NGINX's internal DNS resolver. Its upstream targets must be fully qualified Kubernetes Service names (for example, `users.taskflow.svc.cluster.local:8000`) because NGINX does not apply the pod DNS search suffix to bare service names. The frontend manifest sets the Docker Desktop cluster DNS Service IP to `10.96.0.10`; adjust `DNS_RESOLVER` if your cluster uses a different DNS Service IP.
 
 ## Evaluation demo
 
