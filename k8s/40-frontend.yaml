@@ -17,7 +17,7 @@ spec:
           imagePullPolicy: IfNotPresent
           env:
             - name: DNS_RESOLVER
-              value: kube-dns.kube-system.svc.cluster.local
+              value: 10.96.0.10 # Docker Desktop cluster DNS Service IP
           ports:
             - containerPort: 80
           readinessProbe:
