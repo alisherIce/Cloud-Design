@@ -13,11 +13,15 @@ spec:
     spec:
       containers:
         - name: nginx
-          image: taskflow-frontend:2.1
+          image: taskflow-frontend:2.2
           imagePullPolicy: IfNotPresent
           env:
             - name: DNS_RESOLVER
               value: 10.96.0.10 # Docker Desktop cluster DNS Service IP
+            - name: USERS_UPSTREAM
+              value: users.taskflow.svc.cluster.local:8000
+            - name: TASKS_UPSTREAM
+              value: tasks.taskflow.svc.cluster.local:8000
           ports:
             - containerPort: 80
           readinessProbe:
