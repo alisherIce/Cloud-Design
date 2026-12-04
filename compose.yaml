@@ -58,7 +58,7 @@ services:
 
   frontend:
     build: ./frontend
-    image: taskflow-frontend:2.1
+    image: taskflow-frontend:2.2
     ports:
       - "127.0.0.1:8082:80"
     depends_on:
